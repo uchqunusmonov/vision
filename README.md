@@ -78,6 +78,31 @@ $ npx skills add kunchenguid/vision -g
 # or: /vision owner/repo
 ```
 
+### Jcode
+
+[Jcode](https://github.com/1jehuang/jcode) discovers global skills from
+`~/.jcode/skills/<name>/SKILL.md` (or `$JCODE_HOME/skills/<name>/SKILL.md` when
+`JCODE_HOME` is set), and project-local skills from `.jcode/skills/`,
+`.agents/skills/`, or `.claude/skills/`. When `JCODE_HOME` is unset, Jcode also
+auto-discovers `~/.agents/skills/<name>/SKILL.md` written by `npx skills`.
+
+```sh
+# option 1: install via npx skills (writes to ~/.agents/skills/vision, auto-discovered by jcode)
+$ npx skills add kunchenguid/vision -g -a universal
+
+# option 2: install directly into Jcode's skills directory from a checkout
+$ mkdir -p "${JCODE_HOME:-$HOME/.jcode}/skills"
+$ cp -R skills/vision "${JCODE_HOME:-$HOME/.jcode}/skills/vision"
+
+# in jcode, inside the target repo
+/vision
+# or: /vision owner/repo
+```
+
+This repository's top-level `skills/vision/` directory is the `npx skills`
+package layout. Copy or symlink it into `~/.jcode/skills/vision` (global) or
+`<target-repo>/.jcode/skills/vision` (project-local) for Jcode discovery.
+
 ## What it needs
 
 - Read access to the repo and its history: merged PRs via `gh` or `gh-axi`
@@ -86,7 +111,8 @@ $ npx skills add kunchenguid/vision -g
 - The review board runs on [lavish-axi](https://www.npmjs.com/package/lavish-axi),
   launched directly through `npx -y lavish-axi` - nothing to install; a
   blocker is reported only if the launch itself fails.
-- Any harness: no host-specific agent tools.
+- Any harness (including Jcode, Claude Code, Codex, and Pi): no host-specific
+  agent tools.
 
 ## How It Works
 
@@ -155,4 +181,8 @@ npx skills add ./ -l
 
 # install from this checkout
 npx skills add ./ -g -y
+
+# link into Jcode for live local testing
+mkdir -p "${JCODE_HOME:-$HOME/.jcode}/skills"
+ln -sfn "$(pwd)/skills/vision" "${JCODE_HOME:-$HOME/.jcode}/skills/vision"
 ```

@@ -1,6 +1,6 @@
 ---
 name: vision
-description: >
+description: >-
   Draft and stress-test a repository's vision - in an existing VISION.md, or
   otherwise as the Vision section of STRATEGY.md - then iterate with the
   author on an interactive review board until approved. Use on /vision or when
@@ -195,16 +195,21 @@ Then choose the mode:
 
 ### Step 6 - Review loop (lavish-axi, from the shipped template)
 
-- Copy `assets/review-template.html` and `assets/review.css` into the tool's
-  scratch area (not the target repo), then fill only the template's marked
-  slots: project name, run note, the full DRAFT markdown, and the CARDS array
-  (id, title, proposal, tested principle, both-sides steelman per card).
+- Copy `assets/review-template.html` and `assets/review.css` from this skill's
+  base directory into a scratch area outside the target repo (such as
+  `$JCODE_SCRATCH_DIR` in Jcode, or a temp directory), then fill only the
+  template's marked slots: project name, run note, the full DRAFT markdown, and
+  the CARDS array (id, title, proposal, tested principle, both-sides steelman
+  per card).
 - Change nothing else: the template already carries the house structure -
   full draft on the left, one card at a time on the right, the steelman in
   full view, one queued verdict per card - so no boilerplate is rewritten and
   no run is restyled.
 - Launch with `npx -y lavish-axi <board.html>`, report the URL, then wait on
-  `npx -y lavish-axi poll <board.html>`; answers arrive as queued verdicts.
+  `npx -y lavish-axi poll <board.html>`; answers arrive as queued verdicts. If
+  your harness moves long-running shell commands to a tracked background job
+  (as Jcode does with `bash`), wait on that job for completion rather than
+  killing or detaching the poll.
 - On each batch: fold the author's reasoning into the draft so the vision
   document stays self-sufficient for an accept/resist test. Write it in whatever form
   reads best; do not copy the hypothetical, the card id, or the board
